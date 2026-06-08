@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-burgundy: #4A0404;
+  --color-burgundy-light: #720909;
+  --color-burgundy-dark: #2F0202;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F3CF55;
+  --color-gold-dark: #AC8A1B;
+  --color-cream: #FDF5E6;
+  --color-cream-light: #FFFBF2;
+  --color-cream-dark: #FDF3DC;
+  --color-mystic: #1A1A1A;
+  --color-mystic-light: #2A2A2A;
+  --color-mystic-dark: #0D0D0D;
+}
+
+/* Custom styled scrollbars and ambient glowing elements */
+@layer utilities {
+  .glow-gold {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+  }
+  .glow-burgundy {
+    box-shadow: 0 0 15px rgba(74, 4, 4, 0.4);
+  }
+  .text-glow-gold {
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4A0404;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Animation for ambient pulse of safe space */
+@keyframes ambient-glow {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.animate-ambient {
+  animation: ambient-glow 6s ease-in-out infinite;
+}
