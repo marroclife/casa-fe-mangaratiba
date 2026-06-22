@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" fill="none" aria-label="Casa Fé Mangaratiba">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C9A227"/>
+      <stop offset="50%" stop-color="#E5C04B"/>
+      <stop offset="100%" stop-color="#C9A227"/>
+    </linearGradient>
+  </defs>
+
+  <!-- House / chapel icon with cross -->
+  <g transform="translate(8, 10)">
+    <!-- Roof -->
+    <path d="M28 4 L52 22 L48 22 L28 8 L8 22 L4 22 Z" fill="#8B0000"/>
+    <!-- Walls -->
+    <rect x="10" y="22" width="36" height="28" rx="2" fill="#8B0000"/>
+    <!-- Door arch -->
+    <path d="M22 50 L22 38 C22 34 26 32 28 32 C30 32 34 34 34 38 L34 50 Z" fill="#FDF5E6"/>
+    <!-- Cross -->
+    <rect x="26" y="8" width="4" height="14" rx="1" fill="url(#gold)"/>
+    <rect x="21" y="13" width="14" height="4" rx="1" fill="url(#gold)"/>
+    <!-- Window -->
+    <circle cx="38" cy="28" r="4" fill="#FDF5E6"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="76" y="40" font-family="Cinzel, Georgia, serif" font-size="28" font-weight="700" fill="url(#gold)">CASA FÉ</text>
+  <text x="78" y="58" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#FDF5E6" letter-spacing="2">MANGARATIBA</text>
+  <text x="78" y="70" font-family="Inter, sans-serif" font-size="8" font-weight="400" fill="#C9A227" letter-spacing="1.5">ARTIGOS RELIGIOSOS</text>
+</svg>

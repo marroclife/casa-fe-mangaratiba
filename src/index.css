@@ -6,15 +6,15 @@
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  --color-burgundy: #4A0404;
-  --color-burgundy-light: #720909;
-  --color-burgundy-dark: #2F0202;
-  --color-gold: #D4AF37;
-  --color-gold-light: #F3CF55;
-  --color-gold-dark: #AC8A1B;
-  --color-cream: #FDF5E6;
-  --color-cream-light: #FFFBF2;
-  --color-cream-dark: #FDF3DC;
+  --color-burgundy: #8B0000;
+  --color-burgundy-light: #A81515;
+  --color-burgundy-dark: #5A0000;
+  --color-gold: #C9A227;
+  --color-gold-light: #E5C04B;
+  --color-gold-dark: #9A7B1A;
+  --color-cream: #FFFFFF;
+  --color-cream-light: #FFFBF7;
+  --color-cream-dark: #F7F1E8;
   --color-mystic: #1A1A1A;
   --color-mystic-light: #2A2A2A;
   --color-mystic-dark: #0D0D0D;

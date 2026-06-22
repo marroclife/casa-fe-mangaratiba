@@ -38,7 +38,14 @@ npm run lint     # tsc --noEmit
 
 ## Configuração
 
-Não há segredos obrigatórios. O contato WhatsApp é configurado em `src/App.tsx` na constante `phoneNumber` (atualmente `+55 21 999918086`).
+Não há segredos obrigatórios. O contato WhatsApp é configurado em `src/App.tsx` na constante `phoneNumber` (atualmente `+55 21 99991-8086`).
+
+## Dados da empresa
+
+- **Nome:** Casa Fé Mangaratiba
+- **CNPJ:** 32.400.267/0001-62
+- **Endereço:** Estrada São João Marcos, Gleba 2, Loja 3 — Praia do Saco, Mangaratiba, RJ (entre a secretaria de saúde e o cemitério)
+- **WhatsApp:** (21) 99991-8086
 
 ## Domínio espiritual
 

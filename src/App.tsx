@@ -131,20 +131,20 @@ export default function App() {
   // Compile WhatsApp URL
   const getWhatsAppLink = (itemsList: CatalogItem[]): string => {
     const phoneNumber = "5521999918086"; // WhatsApp oficial da Casa Fé Mangaratiba
-    const greeting = "Salve as Forças! Olá, Casa Fé Mangaratiba. Encontrei estes instrumentos sagrados no seu Templo Digital e gostaria de consultar a disponibilidade para minha jornada:";
+    const greeting = "Olá, Casa Fé Mangaratiba! Encontrei estes artigos no site e gostaria de consultar disponibilidade:";
     
     const itemsText = itemsList
       .map((item, idx) => `${idx + 1}. *${item.name}* (${item.category}) - R$ ${item.price.toFixed(2)}`)
       .join("%0A");
 
     const total = itemsList.reduce((sum, item) => sum + item.price, 0);
-    const footerText = `%0A%0A*Total Estimado:* R$ ${total.toFixed(2)}%0A*Entrega esperada para Mangaratiba/RJ*. Como posso prosseguir com o pedido?`;
+    const footerText = `%0A%0A*Total Estimado:* R$ ${total.toFixed(2)}%0AComo posso prosseguir com o pedido?`;
 
     return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(greeting)}%0A%0A${encodeURIComponent(itemsText)}${footerText}`;
   };
 
   // General Direct Contact WhatsApp URL
-  const generalWhatsAppUrl = "https://wa.me/5521999918086?text=" + encodeURIComponent("Salve as Forças! Gostaria de conversar sobre atendimento espiritual, artigos sob encomenda ou agendar uma entrega em Mangaratiba.");
+  const generalWhatsAppUrl = "https://wa.me/5521999918086?text=" + encodeURIComponent("Olá, Casa Fé Mangaratiba! Gostaria de conversar sobre artigos religiosos, encomendas ou entregas em Mangaratiba.");
 
   return (
     <div className="min-h-screen font-sans bg-cream-light text-mystic selection:bg-gold selection:text-burgundy-dark relative overflow-x-hidden">
@@ -164,9 +164,11 @@ export default function App() {
           
           {/* Logo & Slogan Frame */}
           <a href="#home" className="flex flex-col items-start gap-0.5 group">
-            <span className="font-serif text-xl sm:text-2xl font-bold tracking-wider text-gold group-hover:text-gold-light transition-colors duration-300 flex items-center gap-1.5 text-glow-gold">
-              CASA FÉ
-            </span>
+            <img
+              src="/logo-casa-fe.svg"
+              alt="Casa Fé Mangaratiba"
+              className="h-10 sm:h-12 w-auto object-contain drop-shadow-[0_0_6px_rgba(212,175,55,0.4)]"
+            />
             <span className="font-serif text-[8px] sm:text-[9px] text-cream/70 tracking-[0.25em] font-light leading-none ">
               MANGARATIBA • SANCTUÁRIO
             </span>
@@ -174,11 +176,11 @@ export default function App() {
 
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-8 text-sm font-serif tracking-widest text-cream/90">
-            <a href="#home" className="hover:text-gold transition-colors duration-200">INÍCIO</a>
+            <a href="#home" className="hover:text-gold transition-colors duration-200">HOME</a>
             <a href="#essencia" className="hover:text-gold transition-colors duration-200">A ESSÊNCIA</a>
-            <a href="#catalogo" className="hover:text-gold transition-colors duration-200">PORTAL DE ARTIGOS</a>
+            <a href="#catalogo" className="hover:text-gold transition-colors duration-200">CATÁLOGO</a>
             <a href="#firmeza" className="hover:text-gold transition-colors duration-200">ALTAR VIRTUAL</a>
-            <a href="#entrega" className="hover:text-gold transition-colors duration-200">ENTREGAS</a>
+            <a href="#entrega" className="hover:text-gold transition-colors duration-200">ENTREGA</a>
             <a href="#visita" className="hover:text-gold transition-colors duration-200">CONTATO</a>
           </nav>
 
@@ -207,7 +209,7 @@ export default function App() {
               className="hidden lg:flex items-center gap-1.5 text-xs font-serif tracking-wider bg-gold hover:bg-gold-light text-burgundy-dark font-semibold py-2.5 px-4 rounded transition-all duration-300 shadow-md border border-gold-light"
             >
               <Phone size={14} />
-              <span>CONSULTA DE FÉ</span>
+              <span>FALE CONOSCO</span>
             </a>
 
             {/* Mobile Menu Toggle Button */}
@@ -239,7 +241,7 @@ export default function App() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="hover:text-gold transition-colors duration-200 py-2 border-b border-white/5 block"
               >
-                INÍCIO
+                HOME
               </a>
               <a
                 href="#essencia"
@@ -253,7 +255,7 @@ export default function App() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="hover:text-gold transition-colors duration-200 py-2 border-b border-white/5 block"
               >
-                PORTAL DE ARTIGOS
+                CATÁLOGO
               </a>
               <a
                 href="#firmeza"
@@ -267,7 +269,7 @@ export default function App() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="hover:text-gold transition-colors duration-200 py-2 border-b border-white/5 block"
               >
-                ENTREGAS
+                ENTREGA
               </a>
               <a
                 href="#visita"
@@ -284,7 +286,7 @@ export default function App() {
                 className="flex items-center justify-center gap-1.5 text-xs bg-gold hover:bg-gold-light text-burgundy-dark font-semibold py-3 px-4 rounded transition-all duration-300 shadow-md border border-gold-light mt-4"
               >
                 <Phone size={14} />
-                <span>CONSULTA DE FÉ</span>
+                <span>FALE CONOSCO</span>
               </a>
             </nav>
           </motion.div>
@@ -298,7 +300,7 @@ export default function App() {
         
         {/* Hero image background of temple with high-end framing */}
         <img
-          src="https://picsum.photos/seed/casafe-hero-sanctuary/1920/1080"
+          src="/src/assets/images/casafe_hero_banner_1780935522499.png"
           alt="Interior sagrado da Casa Fé Mangaratiba com iluminação dourada e incenso"
           className="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity scale-105 pointer-events-none"
           referrerPolicy="no-referrer"
@@ -369,11 +371,11 @@ export default function App() {
               className="w-full sm:w-auto text-center font-serif text-sm tracking-widest bg-mystic hover:bg-mystic-light text-cream border border-cream/20 py-4 px-8 rounded shadow-lg transition-all duration-300 hover:border-gold/50 cursor-pointer flex items-center justify-center gap-2"
             >
               <Phone size={16} className="text-gold" />
-              <span>FALAR COM NOSSO ZELADOR</span>
+              <span>FALAR CONOSCO</span>
             </a>
           </motion.div>
 
-          {/* Guardian Exu Caveira energetic protection statement (Authority/Guarda vibe) */}
+          {/* Guardian statement */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -382,7 +384,7 @@ export default function App() {
           >
             <Eye size={18} className="text-burgundy animate-pulse shrink-0" />
             <p className="text-left text-[11px] sm:text-xs text-cream/70 leading-relaxed">
-              <strong className="text-gold font-serif">FORÇA DE GUARDA:</strong> Ancoramos energias fortes sob a proteção ancestral de Exu Caveira. Sombras dissipadas, caminhos selados e blindados contra as perturbações externas.
+              <strong className="text-gold font-serif">Bem-vindo à Casa Fé Mangaratiba.</strong> Sua fé tem um lugar para chamar de casa.
             </p>
           </motion.div>
         </div>
@@ -412,7 +414,7 @@ export default function App() {
               <div className="absolute -inset-2 bg-gradient-to-tr from-burgundy to-gold rounded-lg opacity-40 blur-sm -z-10" />
               <div className="relative rounded-lg overflow-hidden border-2 border-gold shadow-2xl bg-burgundy-dark">
                 <img
-                  src="https://picsum.photos/seed/casafe-sacred-detail/800/600"
+                  src="/src/assets/images/sacred_items_detail_1780935539815.png"
                   alt="Instrumentos sagrados — cristais, guias, fumaça de defumação"
                   className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700"
                   referrerPolicy="no-referrer"
@@ -439,10 +441,10 @@ export default function App() {
               
               <div className="space-y-6 text-mystic/80 text-sm sm:text-base leading-relaxed font-light">
                 <p>
-                  Fundada no coração de <strong>Mangaratiba</strong>, a nossa loja nasceu do desejo de servir como um ponto seguro de apoio ao desenvolvimento místico e espiritual da nossa comunidade. Sabemos o quão difícil é encontrar egrégoras respeitadas e instrumentos rituais confeccionados de forma séria e sem deturpações.
+                  Fundada no coração de <strong className="text-burgundy">Mangaratiba</strong>, a nossa loja nasceu do desejo de servir como um ponto seguro de apoio ao desenvolvimento místico e espiritual da nossa comunidade. Sabemos que encontrar instrumentos rituais confeccionados de forma séria é fundamental para a prática da fé.
                 </p>
                 <p>
-                  Por isso, estabelecemos um pacto com nossos clientes: transformamos o processo comercial na aquisição de um <strong>parceiro de jornada espiritual</strong>. Seja você iniciado nas correntes de matriz africana (Umbanda/Candomblé), devoto do cristianismo místico, praticante esotérico ou amante da cristaloterapia: você tem um lugar seguro aqui.
+                  Por isso, estabelecemos um pacto com nossos clientes: transformamos o processo comercial na aquisição de um <strong className="text-burgundy">parceiro de jornada espiritual</strong>. Seja você iniciado nas correntes de matriz africana (Umbanda/Candomblé), devoto do cristianismo místico, praticante esotérico ou amante da cristaloterapia: você tem um lugar seguro aqui.
                 </p>
               </div>
 
@@ -595,36 +597,13 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Header Title Grid */}
-          <div className="text-center md:text-left md:flex md:items-end md:justify-between mb-16 border-b border-gold/10 pb-8">
-            <div className="mb-6 md:mb-0 max-w-2xl">
-              <span className="font-serif italic text-burgundy text-xs sm:text-sm tracking-widest block mb-2 uppercase">SEU INSTRUMENTO SAGRADO</span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-burgundy">O Portal de Artigos de Fé</h2>
-              <p className="text-mystic/70 text-sm mt-3 font-light">
-                Cada item catalogado é acompanhado de sua consagrada <strong className="text-burgundy">Explicação Espiritual</strong> e <strong className="text-burgundy">Sugestão de Uso</strong>. Monte seu Kit de Fé adicionando os itens desejados ao carrinho e chame nosso zelador para a preparação respeitosa.
-              </p>
-            </div>
-
-            {/* Quick search tool widget */}
-            <div className="relative w-full md:w-80 shrink-0">
-              <input
-                id="search-catalog"
-                type="text"
-                placeholder="Buscar por nome, axé ou intenção..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-white text-mystic placeholder-mystic/40 rounded border border-gold/30 focus:border-burgundy focus:ring-1 focus:ring-burgundy outline-none text-sm transition-all duration-300 shadow-sm"
-              />
-              <Search size={18} className="absolute left-3.5 top-3.5 text-gold-dark" />
-              {searchQuery && (
-                <button
-                  id="btn-clear-search"
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-3.5 text-mystic/30 hover:text-mystic"
-                >
-                  <X size={16} />
-                </button>
-              )}
-            </div>
+          <div className="text-center mb-16 max-w-2xl mx-auto">
+            <span className="font-serif italic text-burgundy text-xs sm:text-sm tracking-widest block mb-2 uppercase">SEU INSTRUMENTO SAGRADO</span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-burgundy">O Portal de Artigos de Fé</h2>
+            <div className="w-16 h-0.5 bg-gold mx-auto mb-6" />
+            <p className="text-mystic/70 text-sm mt-3 font-light">
+              Cada item catalogado é acompanhado de sua consagrada <strong className="text-burgundy">Explicação Espiritual</strong> e <strong className="text-burgundy">Sugestão de Uso</strong>. Monte seu Kit de Fé adicionando os itens desejados ao carrinho e finalize seu pedido via WhatsApp.
+            </p>
           </div>
 
           {/* Filtering Mechanism by Spiritual Lineage */}
@@ -1146,7 +1125,7 @@ export default function App() {
                   className="inline-flex items-center justify-center gap-2 font-serif text-xs bg-burgundy hover:bg-burgundy-light text-gold border border-gold/40 py-4 px-6 rounded shadow-lg font-medium tracking-wider transition-colors duration-200 cursor-pointer"
                 >
                   <Phone size={14} />
-                  <span>NEGOCIAR ENTREGA PERSONALIZADA</span>
+                  <span>AGENDAR ENTREGA</span>
                 </a>
               </div>
             </div>
@@ -1228,10 +1207,11 @@ export default function App() {
                 <div className="flex items-start gap-4 p-4 rounded-lg bg-mystic border border-gold/10">
                   <MapPin className="text-gold shrink-0 mt-1" size={20} />
                   <div>
-                    <h4 className="font-serif font-bold text-xs text-gold uppercase tracking-widest">ENDEREÇO DO AXÉ:</h4>
+                    <h4 className="font-serif font-bold text-xs text-gold uppercase tracking-widest">ENDEREÇO:</h4>
                     <p className="text-xs text-cream/75 leading-relaxed mt-1">
-                      Avenida de Conexão Espiritual, nº 37 — Centro <br />
-                      Mangaratiba, RJ • Cep 23860-000
+                      Estrada São João Marcos, Gleba 2, Loja 3 <br />
+                      Praia do Saco — Mangaratiba, RJ <br />
+                      (Entre a secretaria de saúde e o cemitério)
                     </p>
                   </div>
                 </div>
@@ -1239,7 +1219,7 @@ export default function App() {
                 <div className="flex items-start gap-4 p-4 rounded-lg bg-mystic border border-gold/10">
                   <Clock className="text-gold shrink-0 mt-1" size={20} />
                   <div>
-                    <h4 className="font-serif font-bold text-xs text-gold uppercase tracking-widest">HORÁRIO DOS CAMINHOS ABERTOS:</h4>
+                    <h4 className="font-serif font-bold text-xs text-gold uppercase tracking-widest">HORÁRIO:</h4>
                     <p className="text-xs text-cream/75 leading-relaxed mt-1">
                       <strong>Segunda a Sexta:</strong> 09h00 às 19h00 <br />
                       <strong>Sábados:</strong> 09h00 às 15h00 <br />
@@ -1251,10 +1231,10 @@ export default function App() {
                 <div className="flex items-start gap-4 p-4 rounded-lg bg-mystic border border-gold/10">
                   <Phone className="text-emerald-500 shrink-0 mt-1" size={20} />
                   <div>
-                    <h4 className="font-serif font-bold text-xs text-gold uppercase tracking-widest">ZELADORIA & PEDIDOS:</h4>
+                    <h4 className="font-serif font-bold text-xs text-gold uppercase tracking-widest">CONTATO:</h4>
                     <p className="text-xs text-cream/75 leading-relaxed mt-1">
-                      <strong>WhatsApp:</strong> (21) 99999-9999 <br />
-                      <strong>E-mail:</strong> contato@casafe.com.br
+                      <strong>WhatsApp:</strong> <a href="https://wa.me/5521999918086" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">(21) 99991-8086</a> <br />
+                      <strong>CNPJ:</strong> 32.400.267/0001-62
                     </p>
                   </div>
                 </div>
@@ -1300,7 +1280,7 @@ export default function App() {
                   <div className="mt-6 space-y-2 relative z-10">
                     <h3 className="font-serif font-bold text-sm text-gold tracking-widest uppercase">COMO CHEGAR NO TEMPLO</h3>
                     <p className="text-xs text-cream/60 max-w-sm leading-normal">
-                      Localizados na avenida central de Mangaratiba, próximo à Igreja Matriz de Nossa Senhora da Guia e ao píer principal de embarque.
+                      Localizados na Estrada São João Marcos, em Praia do Saco. Basta seguir entre a secretaria de saúde e o cemitério para encontrar nossa loja.
                     </p>
                   </div>
 
@@ -1310,14 +1290,14 @@ export default function App() {
                 <div className="relative z-10 bg-mystic-dark/95 border-t border-gold/25 p-4 flex flex-col sm:flex-row gap-3 items-center justify-between mt-auto">
                   <div className="text-left">
                     <span className="text-[10px] uppercase font-serif tracking-widest text-gold-dark block leading-none mb-1">Rotas diretas</span>
-                    <span className="text-xs text-cream/70">Avenida de Conexão Espiritual, 37 • Centro</span>
+                    <span className="text-xs text-cream/70">Estrada São João Marcos, Gleba 2, Loja 3 • Praia do Saco</span>
                   </div>
                   
                   <div className="flex gap-2 w-full sm:w-auto">
                     <button
                       id="btn-copy-address"
                       onClick={() => {
-                        navigator.clipboard.writeText("Avenida de Conexão Espiritual, nº 37, Centro, Mangaratiba, RJ");
+                        navigator.clipboard.writeText("Estrada São João Marcos, Gleba 2, Loja 3, Praia do Saco, Mangaratiba, RJ");
                         setCopied(true);
                         setTimeout(() => setCopied(false), 2500);
                       }}
@@ -1328,7 +1308,7 @@ export default function App() {
                     
                     <a
                       id="link-google-maps"
-                      href="https://maps.google.com/?q=Mangaratiba+RJ+Centro"
+                      href="https://maps.google.com/?q=Estrada+S%C3%A3o+Jo%C3%A3o+Marcos,+Praia+do+Saco,+Mangaratiba,+RJ"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full sm:w-auto text-center font-serif text-[10px] sm:text-xs font-bold tracking-widest px-3.5 py-2 bg-gold hover:bg-gold-light text-burgundy-dark rounded transition-colors duration-200 shadow"
@@ -1367,18 +1347,13 @@ export default function App() {
           <span className="font-serif text-lg font-bold text-gold tracking-widest text-glow-gold">CASA FÉ MANGARATIBA</span>
           
           <p className="max-w-md mx-auto text-[11px] text-cream/40 leading-relaxed font-light">
-            Sua fé tem um lugar para chamar de casa. Artigos religiosos, incensos selecionados, velas rituais, cristais nativos e estátuas raras. <br />
-            Mangaratiba, Rio de Janeiro • Todos os direitos reservados.
+            Sua fé tem um lugar para chamar de casa. Artigos religiosos, incensos selecionados, velas rituais, cristais nativos e estátuas. <br />
+            Estrada São João Marcos, Gleba 2, Loja 3 — Praia do Saco, Mangaratiba, RJ. <br />
+            CNPJ: 32.400.267/0001-62
           </p>
 
           <div className="py-2 flex justify-center items-center gap-6 text-[10px] font-serif uppercase tracking-widest text-gold-dark font-medium border-t border-b border-gold/10 max-w-sm mx-auto">
-            <span>Yemanjá</span>
-            <span>•</span>
-            <span>Exu Caveira</span>
-            <span>•</span>
-            <span>Caboclos</span>
-            <span>•</span>
-            <span>Ogum</span>
+            <a href="https://wa.me/5521999918086" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">WhatsApp (21) 99991-8086</a>
           </div>
 
           <p className="text-[10px] text-cream/30">
@@ -1628,7 +1603,7 @@ export default function App() {
                       className="w-full py-4 bg-burgundy hover:bg-burgundy-light text-gold font-serif text-xs font-bold tracking-widest uppercase rounded border border-gold/30 shadow-lg cursor-pointer text-center flex items-center justify-center gap-2 transition"
                     >
                       <Phone size={14} />
-                      <span>FECHAR KIT E CHAMAR ZAP</span>
+                      <span>FECHAR KIT E ENVIAR PEDIDO</span>
                     </a>
 
                     <div className="flex justify-between gap-2">
