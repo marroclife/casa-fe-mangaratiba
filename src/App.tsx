@@ -165,13 +165,10 @@ export default function App() {
           {/* Logo & Slogan Frame */}
           <a href="#home" className="flex flex-col items-start gap-0.5 group">
             <img
-              src="/logo-casa-fe.svg"
+              src="/logo-casa-fe.png"
               alt="Casa Fé Mangaratiba"
-              className="h-10 sm:h-12 w-auto object-contain drop-shadow-[0_0_6px_rgba(212,175,55,0.4)]"
+              className="h-12 sm:h-14 w-auto object-contain rounded-md"
             />
-            <span className="font-serif text-[8px] sm:text-[9px] text-cream/70 tracking-[0.25em] font-light leading-none ">
-              MANGARATIBA • SANCTUÁRIO
-            </span>
           </a>
 
           {/* Desktop Navigation Links */}
